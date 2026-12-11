@@ -1,4 +1,4 @@
-# 1.2.2-dev.9
+# 1.2.2-dev.10
 
-- Discover channel-specific JSON manifests and keep support for legacy manifest.json and version.yml.
-- Report ambiguous manifests and mismatched declared channels.
+- Extend the temporary open-ended calibration cutoff by ten calendar years for simulated acquisitions, including leap-day handling.
+- Remove the stale tracked build copy that still imported Pandas.

@@ -204,9 +204,14 @@ class CalibDB:
         return datetime.strptime(value, "%Y-%m-%d")
 
     def convert_date_now(self, value: str) -> datetime:
-        """Return the last second of the UTC end date, or the current UTC time."""
+        """Return the last second of the UTC end date or the simulated-data cutoff."""
         if value == "Now":
-            return datetime.now(UTC).replace(tzinfo=None)
+            # BEGIN temporary patch for simulated acquisitions dated in the future.
+            now = datetime.now(UTC).replace(tzinfo=None)
+            day = 28 if (now.month, now.day) == (2, 29) else now.day
+            cutoff = now.replace(year=now.year + 10, day=day)
+            # END temporary patch for simulated acquisitions dated in the future.
+            return cutoff
         return self.convert_date(value).replace(hour=23, minute=59, second=59)
 
     def convert_filter(self, value: str) -> int:
